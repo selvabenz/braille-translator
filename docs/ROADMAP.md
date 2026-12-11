@@ -1,5 +1,9 @@
 # Delivery plan
 
+## v1.1.0 development release
+
+Adds 20 selectable profiles, experimental back-translation, cancellable document jobs, reference-preserving JSON, BRF/PEF layout and exports, offline web caching and a Bridge export adapter bundle. The Word installation package is versioned with the app. See [development status](DEVELOPMENT_STATUS.md) for remaining acceptance criteria: current engine compilation, native Bridge binding and independent human/device validation remain open.
+
 ## v1.0.0 software release
 
 Includes the local-processing browser app, 13 selectable language profiles, Word/text import and export, a sideloadable Word task-pane add-in, installation/removal scripts, checksummed downloads, GitHub Pages, CI and a public project board.
@@ -20,7 +24,7 @@ Agree a host interface with Bridge maintainers and add an offline Braille export
 
 ## Publication workflow
 
-Add cells-per-line/pages, BRF/PEF export, tactile layout, embosser tests, offline installation, large-document processing, Grade 2 and back-translation as separately reviewed features. Certified publication readiness requires current rules, expert review, accessibility evaluation and device compatibility. It is distinct from shipping a full software release.
+Cells-per-line/pages, BRF/PEF exports, offline caching, large-document jobs, experimental Grade 2 and back-translation are included in v1.1.0. Tactile layout review and embosser tests remain pending. Certified publication readiness requires current rules, expert review, accessibility evaluation and device compatibility. It is distinct from shipping a full software release.
 
 ## Release operation
 

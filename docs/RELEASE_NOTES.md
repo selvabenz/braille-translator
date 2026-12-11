@@ -1,28 +1,30 @@
-# Braille Translator v1.0.0
+# Braille Translator v1.1.0
 
-Full GitHub release with a Microsoft Word task-pane add-in, browser app, installation instructions and checksums.
+Full software release with the web app, Microsoft Word add-in installation package, standalone manifest and SHA-256 checksums.
 
-## Included
+## Changes
 
-- Word Home-tab command and task pane: read selected source, choose a language, preview Braille and insert after source. Replacement is a separate explicit action. Changed selections block insertion.
-- English UEB Grade 1 and 12 Indian-language profiles, translated locally in a worker.
-- Web app Word/text import, Unicode Braille Word/text export, copy and mobile layout.
-- Windows registration/removal scripts, Word web upload instructions and an HTTPS production manifest.
-- Translation, host-adapter, browser, task-pane and Microsoft manifest validation checks.
+- 20 selectable profiles: English UEB Grades 1/2 and 18 Indian-language profiles. Additional profiles and back-translation are experimental.
+- Document jobs up to 1,000,000 characters / 50,000 records, with progress, cancellation and a 20,000-character paragraph limit. Structured JSON preserves source text, references, notes and alignment metadata.
+- Configurable six-dot BRF and PEF exports with wrapping, pagination, optional page numbers, XML metadata and explicit long-word handling.
+- Installable web app with atomic, versioned offline caches. After a successful first online load/cache installation, offline reloads and translation work locally.
+- Bridge export adapter bundle with publication-gate callbacks, source-change detection and metadata retention. Native Bridge UI/save binding is still pending.
+- Safe 16/32-bit engine adapter, checksummed current-engine build tooling and an evidence-based language-review registry. The shipped engine remains Liblouis 3.2.0; the current-engine build has not been compiled or enabled.
+- Word task pane retains selection reading, preview, source-preserving insertion and explicit replacement with changed-selection protection.
 
 ## Downloads
 
-- `braille-translator-1.0.0-word-addin.zip`: manifest, Windows installation/removal scripts, installation guide and license. Extract to a permanent folder and follow INSTALL.md.
-- `braille-translator-word-manifest.xml`: upload in Word on the web or use for Microsoft 365 administrator deployment.
-- `braille-translator-1.0.0-site.zip`: built app and notices for static hosting. Self-hosters must update the manifest URLs and revalidate it.
-- `SHA256SUMS.txt`: SHA-256 checksums for the three downloads. GitHub also provides source ZIP/tar archives for this tag.
+- `braille-translator-1.1.0-word-addin.zip`: manifest, Windows installation/removal scripts, installation guide and license. Extract to a permanent folder and follow INSTALL.md.
+- `braille-translator-word-manifest.xml`: standalone manifest for Word web upload or administrator deployment.
+- `braille-translator-1.1.0-site.zip`: built app and redistribution notices. Self-hosters must update and revalidate manifest URLs.
+- `SHA256SUMS.txt`: checksums for the three downloads. GitHub supplies tagged source archives separately.
 
-## Compatibility and known limits
+## Verification and limits
 
-Requires WordApi 1.1 plus a modern browser/WebView2. This is a sideloadable add-in, not a Microsoft Marketplace listing. Internet is required to load app assets and Office.js; selection text is translated locally. See docs/VALIDATION.md for the exact test matrix and host evidence.
+The release pipeline runs 60 automated tests, developer fixtures, browser/Word host-double checks, offline reload and publishing checks, Microsoft's manifest validator, dependency audit and production packaging. See [validation evidence](https://github.com/selvabenz/braille-translator/blob/v1.1.0/docs/VALIDATION.md).
 
-The legacy Liblouis 3.2.0 tables have not been independently reviewed for every language. A full software release does not certify linguistic accuracy. Have a qualified Braille reader review output before publication. Selection limit: 20,000 characters; imported files: 5 MB. File conversion handles plain text and does not preserve complex formatting. Mac/iPad host behavior, Grade 2, back-translation, embosser layout and native Bridge integration are not included.
+Independent language review and physical embosser validation are deferred. No linguistic certification, screen-reader certification or device compatibility is claimed. Bodo, Dogri, Maithili and Santali are not enabled. Native Bridge integration and a current Liblouis upgrade remain open development work.
 
-Install: https://github.com/selvabenz/braille-translator/blob/main/docs/WORD_ADDIN.md
+The Word add-in is sideloadable, not listed in Microsoft Marketplace. It requires WordApi 1.1 and Microsoft connectivity for Office.js. Windows Word insertion was manually verified in v1.0.0; v1.1.0 uses automated host-double regression checks, not a new native host certification. Word web/Mac/iPad and real-host Indic replacement remain unverified. Word selections are limited to 20,000 characters. File conversion handles plain text, not complex formatting.
 
-Web app: https://selvabenz.github.io/braille-translator/
+[Install the Word add-in](https://github.com/selvabenz/braille-translator/blob/v1.1.0/docs/WORD_ADDIN.md) ? [Use the web app](https://selvabenz.github.io/braille-translator/)
