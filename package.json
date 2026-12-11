@@ -1,0 +1,25 @@
+{
+  "name": "braille-translator",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "Local-first English and Indian-language Braille workspace",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/vendor.cjs && vite build --base=./",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node tests/translation.test.cjs"
+  },
+  "dependencies": {
+    "docx": "9.5.1",
+    "liblouis": "0.4.0",
+    "mammoth": "1.11.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.6"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

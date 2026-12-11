@@ -1,0 +1,18 @@
+name: Translation or application bug
+description: Report incorrect Braille or an application problem
+body:
+  - type: textarea
+    attributes:
+      label: Input, language and table
+      description: Use a short example you have permission to share. Include the engine/table shown under the output.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and actual result
+      description: For Braille issues, include dot numbers and the applicable standard or reviewer evidence.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Browser and app version
