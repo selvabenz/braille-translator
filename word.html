@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Braille Translator for Word</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <main class="taskpane">
+    <header><span class="mark" aria-hidden="true">⠃</span><div><h1>Braille Translator</h1><p>For Microsoft Word · 1.0.0</p></div></header>
+    <p class="lead">Select text in your document, preview its Braille translation, then insert it into Word.</p>
+    <button id="read" disabled>1. Read selected text</button>
+    <label for="language">Source language</label><select id="language" disabled></select>
+    <label for="source">Selected source text</label><textarea id="source" readonly rows="5" placeholder="Your selected text appears here."></textarea>
+    <span id="count" class="muted">0 / 20,000 characters</span>
+    <button id="translate" class="primary" disabled>2. Translate to Braille</button>
+    <label for="output">Braille preview</label><textarea id="output" readonly rows="5" placeholder="Review the translation before inserting."></textarea>
+    <p id="metadata" class="muted">Translations run locally on your device.</p>
+    <button id="insert" class="primary" disabled>3. Insert after source</button>
+    <p class="hint">Insert keeps your selected source text and adds a Braille paragraph after it.</p>
+    <details><summary>Replace source instead</summary><label class="check"><input id="replace-consent" type="checkbox">Replace the selected source text with Braille.</label><button id="replace" disabled>Replace selected source</button><p class="hint">This changes your document. You can use Word's Undo.</p></details>
+    <p id="status" role="status" aria-live="polite">Connecting to Word…</p>
+    <aside>Review translations with a qualified Braille reader. The bundled Liblouis 3.2.0 tables have not been independently validated for every language. Unicode Braille requires a compatible font and is not an embosser layout.</aside>
+    <footer><a href="https://github.com/selvabenz/braille-translator/blob/main/docs/WORD_ADDIN.md" target="_blank" rel="noopener">Installation & help</a><a href="./" target="_blank" rel="noopener">Open web app</a></footer>
+  </main>
+  <script type="module" src="/src/word-main.js"></script>
+</body></html>

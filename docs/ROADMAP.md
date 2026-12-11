@@ -1,32 +1,27 @@
 # Delivery plan
 
-## v0.1 alpha — evaluation foundation
+## v1.0.0 software release
 
-Deliver a local-processing browser translator, 13 language profiles with smoke tests, text/Word import and export, reusable translation interface, GitHub CI, Pages deployment, prerelease archive, tracked issues and a project board.
+Includes the local-processing browser app, 13 selectable language profiles, Word/text import and export, a sideloadable Word task-pane add-in, installation/removal scripts, checksummed downloads, GitHub Pages, CI and a public project board.
 
-Acceptance: all profile samples translate; English and basic Hindi/Tamil fixtures pass; invalid input fails clearly; browser translation and Word export work; deployment and release succeed. Profile smoke tests establish operability, not linguistic correctness.
+The add-in provides selected-text reading, preview, source-preserving insertion and explicit replacement. It checks selected text before writes. Automated tests cover translation, document access, task-pane flows and manifest validation. See VALIDATION.md for actual host evidence.
 
-## v0.2 — current engine and validated language coverage
+## Current engine and validated languages
 
-1. Rebuild a current stable Liblouis release for browser use; publish reproducible build instructions, exact source commit, checksums and licenses. Replace the legacy npm build.
-2. Partner with Braille readers / language experts. Agree on the applicable English UEB and Bharati Braille rules and profile-specific English mixing behavior.
-3. Add independent golden fixtures for vowels, consonants, conjuncts, virama, punctuation, numerals, abbreviations and mixed text. Test unsupported symbols without silent drops or escaped output.
-4. Add remaining Indian-language profiles only when reviewed fixtures and upstream tables exist. Track language, script and standard separately.
+Rebuild a current stable Liblouis for the browser with a pinned toolchain, source and redistributable licenses. Recruit qualified Braille readers, agree applicable UEB/Bharati rules and add independent fixtures for consonants, vowels, conjuncts, virama, numerals, punctuation and mixed scripts. Mark a profile validated only with reviewer sign-off. Extend coverage when reviewed tables exist. These remain open issues after the software release.
 
-Acceptance: each language marked validated has reviewer sign-off and independent fixtures; remaining profiles are visibly experimental.
+## Broader Word compatibility
 
-## v0.3 — Word integration
+Expand real-host validation across Word Windows/web/Mac versions and administrator deployment configurations. Improve document formatting retention, large-passage processing and keyboard/screen-reader accessibility. Retain protection against unintended replacement and stale-selection writes.
 
-Ship a sideloadable Office task-pane add-in using Office.js, with translate-selection, preview and insert-at-cursor; preserve source text by default and require an explicit replace action. Test Word for Windows and Word web, including Tamil and Hindi. Add richer document import only with structural tests. Export Unicode Braille and explain the difference from embosser layout.
+## Native Bridge integration
 
-## v0.4 — Bridge integration
+Agree a host interface with Bridge maintainers and add an offline Braille export action. Extract verse text with Bridge's parser; preserve reference identities and alignment metadata. Never translate USFM syntax or overwrite source. This requires a separate Bridge patch and host tests.
 
-Add a Braille export action inside Bridge after agreeing the host interface with its maintainers. Translate verse text without changing translationCore/USFM source or alignment metadata. Carry book/chapter/verse identities separately, record language, engine/table versions and warnings, and export reviewable Word/text output. Provide local engine packaging and offline startup. Native integration needs changes and tests in Bridge; this repository does not silently modify that separate application.
+## Publication workflow
 
-## v1.0 — publication workflow
+Add cells-per-line/pages, BRF/PEF export, tactile layout, embosser tests, offline installation, large-document processing, Grade 2 and back-translation as separately reviewed features. Certified publication readiness requires current rules, expert review, accessibility evaluation and device compatibility. It is distinct from shipping a full software release.
 
-Add cells-per-line/pages, tactile layout rules, BRF/PEF export, embosser tests, keyboard/screen-reader audit, large-document processing and offline installation. Grade 2/back-translation need separate language decisions and review. Stable release requires reviewer sign-off for claimed languages, current engine, tested Word/Bridge integrations, accessibility review and documented device compatibility.
+## Release operation
 
-## Project operation
-
-Use Todo → In Progress → Done. Assign issues to the relevant milestone; close only after acceptance evidence. Keep validation, add-in, native Bridge integration and embossing open until implemented. Every release must pass tests, build, dependency audit, browser checks and language review appropriate to its claims. Alpha tags publish prereleases; a future stable release must deliberately change the release workflow's prerelease setting after its gates pass.
+Use Todo -> In Progress -> Done; close issues only with acceptance evidence. Stable tags must match package/manifest versions. The release workflow repeats tests, audit, build, Microsoft manifest validation and browser tests before publishing full releases with installation assets and checksums. Use clear feature/fix commits and release notes that identify shipped functionality and remaining limits. Keep old prerelease tags immutable and do not claim Marketplace approval.

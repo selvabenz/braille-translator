@@ -5,3 +5,4 @@ public/vendor/
 .env*
 !.env.example
 test-results/
+release-artifacts/

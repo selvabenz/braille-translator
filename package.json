@@ -1,6 +1,6 @@
 {
   "name": "braille-translator",
-  "version": "0.1.0-alpha.2",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Local-first English and Indian-language Braille workspace",
@@ -9,7 +9,9 @@
     "dev": "vite --host 127.0.0.1",
     "build": "node scripts/vendor.cjs && vite build --base=./",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node tests/translation.test.cjs"
+    "test": "node tests/translation.test.cjs && node tests/word-host.test.js",
+    "package:release": "python scripts/package_release.py",
+    "validate:manifest": "npx --yes --package office-addin-manifest@3.0.1 office-addin-manifest validate public/word-addin/manifest.xml"
   },
   "dependencies": {
     "docx": "9.5.1",

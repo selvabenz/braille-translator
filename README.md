@@ -2,13 +2,14 @@
 
 English and Indian-language text to Unicode Braille, with private browser processing and Microsoft Word import/export.
 
-**Status: v0.1.0-alpha.2.** This is a usable first release for evaluation. It is not certified for accessible publishing or embossing. A qualified Braille reader must review output. The browser engine is the pinned, older Liblouis 3.2.0 JavaScript build; updating it is a priority before a production release.
+**Full software release: v1.0.0**, including a sideloadable Microsoft Word add-in. It is not certified for accessible publishing or embossing. A qualified Braille reader must review output. The engine remains the pinned, older Liblouis 3.2.0 browser build; upgrading it and independently validating each language remain tracked work.
 
 - [Use the app](https://selvabenz.github.io/braille-translator/)
 - [Project board](https://github.com/users/selvabenz/projects/6)
 - [Roadmap](docs/ROADMAP.md)
 - [Word and Bridge integration](docs/INTEGRATIONS.md)
 - [Releases](https://github.com/selvabenz/braille-translator/releases)
+- [Install the Word add-in](docs/WORD_ADDIN.md)
 
 ## Features
 
@@ -17,6 +18,7 @@ English and Indian-language text to Unicode Braille, with private browser proces
 - Import plain text from `.docx` and `.txt`; copy Braille or download `.txt` / `.docx`.
 - Paragraph boundaries preserved. Explicit rejection of unsupported scripts and emoji.
 - Shared translation module with deterministic metadata for future Bridge integration.
+- Word task-pane add-in: read selection, preview, insert after source, or explicitly replace. Changed selections block insertion.
 
 Each profile uses its bundled upstream table, which may differ in coverage and rules. These are selectable profiles, not a claim of validation for every word, script variant, or Indian language. Urdu, Kashmiri, Sindhi, other languages, Grade 2 and back-translation are not implemented.
 
@@ -41,13 +43,13 @@ The built `dist` directory can be served by any static web server. Opening `inde
 
 ## Word workflow
 
-Import a `.docx` document, choose its language, translate, then select **Export Word .docx**. The result opens in Word as editable Unicode Braille paragraphs. Use a font containing Braille Patterns (for example Segoe UI Symbol on Windows). This converts text content only; formatting, pictures, footnotes, headers and complex document structures are not preserved. Limits: 5 MB input file, 20,000 text characters. No Word add-in is shipped yet.
+Use the [Word add-in](docs/WORD_ADDIN.md) inside Word, or import a `.docx` in the web app and export a new Braille `.docx`. The add-in preserves the source by default and requires an explicit choice to replace it. Use a font containing Braille Patterns (for example Segoe UI Symbol on Windows). File conversion handles text content; formatting, pictures, footnotes, headers and complex document structures are not preserved. Limits: 5 MB input file, 20,000 text characters.
 
 ## Architecture
 
-`public/core.js` is a small engine-independent wrapper: language allowlist, validation, paragraph handling, and translation metadata. `public/translator-worker.js` loads a separately distributed Liblouis engine and tables. `src/translator.js` is the asynchronous browser interface. Word conversion stays in the browser. There is no server or database.
+`public/core.js` supplies language validation, paragraph handling and metadata. `public/translator-worker.js` loads Liblouis and a 36-file table bundle; `public/safe-engine.js` checks buffer lengths and complete input consumption. `src/translator.js` is the asynchronous browser interface. The Word task pane uses `src/word-host.js` for document access. Word file conversion stays in the browser. There is no application server or database.
 
-CI tests translations and builds on every main push and pull request. Main deploys to GitHub Pages. Version tags create a prerelease with a downloadable static-site archive; see `.github/workflows`. Release gates and planned production work are in the roadmap.
+CI tests translations, document-access logic, both browser flows and the Office manifest. Main deploys to GitHub Pages. Stable version tags publish full GitHub releases with a website archive, Word add-in installation ZIP, standalone manifest and SHA-256 checksums. Release builds repeat those checks and enforce tag/package/manifest version agreement. Source archives are available from GitHub's tag. See `.github/workflows` and [validation evidence](docs/VALIDATION.md).
 
 ## Contributing and licensing
 

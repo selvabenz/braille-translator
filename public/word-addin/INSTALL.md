@@ -1,0 +1,44 @@
+# Braille Translator for Microsoft Word 1.0.0
+
+This release includes a sideloadable Office task-pane add-in. It is not a Microsoft Marketplace listing or an MSI installer. It uses the hosted HTTPS application, so internet access is required to load Office.js, the app and its tables. Translation itself runs locally.
+
+## Word on Windows
+
+Install Node.js 22 or later. Extract the Word add-in ZIP into a permanent folder. In PowerShell from that folder run:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-WordAddin.ps1 -LaunchWord
+```
+
+The script uses Microsoft's pinned `office-addin-dev-settings` tool to register this manifest for the current Windows user and optionally open Word. It does not change Office security policy or install a trusted certificate. Keep the extracted folder: Office references the manifest there. Your organization may disable custom add-ins; ask its Microsoft 365 administrator if sideloading is unavailable.
+
+To remove this registration:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Uninstall-WordAddin.ps1
+```
+
+## Word on the web
+
+Open a document, choose **Home > Add-ins > More Settings > Upload My Add-in**, and upload `manifest.xml`. Menu names depend on your Office version. If custom upload is disabled, an administrator can deploy the manifest through Microsoft 365 Integrated Apps.
+
+## Use the add-in
+
+1. On Word's Home tab, open **Translate to Braille**.
+2. Select source text in the document, then choose **Read selected text**.
+3. Choose the source language and **Translate to Braille**.
+4. Review the preview, then choose **Insert after source**. Your source is retained.
+5. To replace source instead, expand **Replace source instead**, check the replacement option, then choose **Replace selected source**. Word Undo can restore the source.
+
+If the Word selection changed after reading it, insertion is blocked. Select and read the source again. Maximum selection: 20,000 characters. Mixed scripts outside the chosen profile and unsupported symbols are rejected. Basic Latin text is accepted alongside Indian scripts, with behavior determined by that profile's upstream table.
+
+## Requirements and limits
+
+- Word with WordApi 1.1 support; current Microsoft 365 Word for Windows or web is recommended. The UI requires a modern browser/WebView2. Mac installation and host behavior have not been verified in this release.
+- The manifest requests `ReadWriteDocument` so it can read your selection and insert text. The application sends no document text to a translation server and adds no analytics. Office itself uses Microsoft's services according to your Office account settings.
+- Insertion uses plain Unicode Braille and requests Segoe UI Symbol. If unavailable, select a font covering Braille Patterns. Source formatting is not reproduced in the translation.
+- Bundled legacy Liblouis 3.2.0 tables still require independent language review. This release is not certified for publishing or embossing. Native Bridge integration remains a separate open task.
+
+Help and updates: https://github.com/selvabenz/braille-translator
+
+Microsoft reference: https://learn.microsoft.com/en-us/office/dev/add-ins/testing/sideload-office-add-ins-for-testing

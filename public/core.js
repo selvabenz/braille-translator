@@ -41,7 +41,7 @@
       return result;
     }).join('\n');
     return { braille, language, table: lang.table, engine: engine.version(),
-      warnings: ['Alpha: rules require review by a qualified Braille reader. Unicode output is not an embosser-ready layout.'] };
+      warnings: ['Rules require review by a qualified Braille reader. Unicode output is not an embosser-ready layout.'] };
   }
   const api = { languages, translate };
   if (typeof module === 'object') module.exports = api;

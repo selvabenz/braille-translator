@@ -17,8 +17,19 @@ jobs:
       - run: npm test
       - run: npm audit --audit-level=high
       - run: npm run build
-      - run: zip -r braille-translator-site.zip dist
+      - run: npm run validate:manifest
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.63.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify browser and Word add-in workflows
+        run: |
+          python -m http.server 4173 --bind 127.0.0.1 --directory dist &
+          python tests/browser_smoke.py
+          python tests/word_addin_smoke.py
+      - run: npm run package:release
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" braille-translator-site.zip --verify-tag --prerelease --title "$GITHUB_REF_NAME" --notes-file docs/RELEASE_NOTES.md
+        run: gh release create "$GITHUB_REF_NAME" release-artifacts/* --verify-tag --latest --title "Braille Translator $GITHUB_REF_NAME" --notes-file docs/RELEASE_NOTES.md

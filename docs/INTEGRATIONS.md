@@ -2,9 +2,9 @@
 
 ## Microsoft Word
 
-The alpha imports text from `.docx` and exports a new `.docx` containing Unicode Braille paragraphs. It does not replace source files. Formatting and complex objects are not retained. Unicode Braille in Word is visual/editable text; it is not a guarantee that an embosser can print it. Font availability affects the visible dots.
+The web app imports text from `.docx` and exports a new `.docx` containing Unicode Braille paragraphs. It does not replace source files. Formatting and complex objects are not retained. Unicode Braille in Word is visual/editable text; it is not a guarantee that an embosser can print it. Font availability affects the visible dots.
 
-A native Office add-in remains planned. It will use the same asynchronous translate interface with the Office.js selection/insert API, HTTPS hosting, a manifest, explicit source-preservation behavior and host-specific tests. No add-in manifest or install claim is shipped in this alpha.
+The v1.0.0 release includes an [Office task-pane add-in](WORD_ADDIN.md), HTTPS manifest, Home-tab command, Windows registration/removal scripts and Word web upload instructions. It reads a selected passage through WordApi 1.1, previews local translation, appends after source by default and replaces only through a separate explicit action. Insertion checks that the selected text still matches the source read into the pane.
 
 ## Bridge
 
@@ -36,4 +36,4 @@ const { translate } = require('./public/core.js');
 const result = translate(safeEngine(engine), { language: 'hi', text: 'नमस्ते' });
 ```
 
-An alternative engine implements `translateString(tableList, text)` and `version()`. Tables must be available at the logical `tables/` path. The supplied adapter uses explicit character counts and checks complete input consumption instead of using the legacy Easy API translation buffer. A future current-engine adapter must retain those checks and detect unrepresentable input; bounded input is only an alpha foundation.
+An alternative engine implements `translateString(tableList, text)` and `version()`. Tables must be available at the logical `tables/` path. The supplied adapter uses explicit character counts and checks complete input consumption instead of using the legacy Easy API translation buffer. A current-engine adapter must retain those checks and improve detection of unrepresentable input.
