@@ -1,7 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const engineRaw = require('liblouis'); engineRaw.enableOnDemandTableLoading();
-const engine = require('../public/safe-engine.js')(engineRaw);
+let engine;
+require('node:test').before(async () => { engine = await require('../scripts/engine.cjs').loadEngine(); });
 const core = require('../public/core.js');
 const {recordsFrom,translateDocument} = require('../public/documents.js');
 test('large document preserves records, source and reference identities',async () => {

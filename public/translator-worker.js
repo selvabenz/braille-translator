@@ -15,8 +15,7 @@ const ready = (async () => {
   if(manifest.kind==='modular'){
     const c=await createLiblouis({locateFile:name=>new URL('modern-engine/'+name,vendor).href});
     raw={capi:c,charSize:()=>c.ccall('lou_charSize','number',[],[]),version:()=>c.ccall('lou_version','string',[],[]),setDataPath:path=>c.ccall('lou_setDataPath','number',['string'],[path])};
-  }else if(manifest.kind==='legacy')raw=liblouis;
-  else throw new Error('Unsupported engine package.');
+  }else throw new Error('Unsupported engine package.');
   if(raw.version()!==manifest.version)throw new Error('Engine and manifest versions do not match.');
   const fs=raw.capi.FS;
   try{fs.lookupPath('/tables');}catch{fs.mkdir('/tables');}

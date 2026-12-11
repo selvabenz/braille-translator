@@ -42,8 +42,12 @@
     const tables = `tables/unicode.dis,tables/${lang.table}`;
     const output = normalized.split('\n').map(line => {
       if (!line.trim()) return line;
-      const result = direction === 'backward' ? engine.backTranslateString(tables,line) : engine.translateString(tables, line);
+      // Display tables in current Liblouis emit U+2800 for a blank cell.
+      // Keep the app's established ASCII-space representation for wrapping,
+      // text/Word interoperability and stable document round trips.
+      let result = direction === 'backward' ? engine.backTranslateString(tables,line) : engine.translateString(tables, line);
       if (typeof result !== 'string') throw new Error(`Translation failed for ${lang.name}.`);
+      if (direction === 'forward') result = result.replaceAll('\u2800', ' ');
       if (direction === 'forward' && /[^\u2800-\u28ff\t ]/u.test(result)) {
         throw new Error('This text contains characters the selected table cannot translate. Remove emoji or choose the matching language.');
       }

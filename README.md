@@ -4,7 +4,7 @@ See [development status](docs/DEVELOPMENT_STATUS.md) for completed development a
 
 English and Indian-language text to Unicode Braille, with private browser processing and Microsoft Word import/export.
 
-**Full software release: v1.1.0**, including a sideloadable Microsoft Word add-in. It is not certified for accessible publishing or embossing. A qualified Braille reader must review output. The engine remains the pinned, older Liblouis 3.2.0 browser build; upgrading it and independently validating each language remain tracked work.
+**Full software release: v1.1.0**, including a sideloadable Microsoft Word add-in. It is not certified for accessible publishing or embossing. A qualified Braille reader must review output. Current development uses a pinned Liblouis 3.40.0 WASM build with checked source/toolchain provenance; independent language validation remains pending. Published v1.1.0 used the older engine.
 
 - [Use the app](https://selvabenz.github.io/braille-translator/)
 - [Project board](https://github.com/users/selvabenz/projects/6)
@@ -50,7 +50,7 @@ Use the [Word add-in](docs/WORD_ADDIN.md) inside Word, or import a `.docx` in th
 
 ## Architecture
 
-`public/core.js` supplies language validation, paragraph handling and metadata. `public/translator-worker.js` loads Liblouis and a 43-file table bundle; `public/safe-engine.js` checks buffer lengths and complete input consumption. `src/translator.js` is the asynchronous browser interface. The Word task pane uses `src/word-host.js` for document access. Word file conversion stays in the browser. There is no application server or database.
+`public/core.js` supplies language validation, paragraph handling and metadata. `public/translator-worker.js` loads Liblouis and a 47-file table bundle; `public/safe-engine.js` checks buffer lengths and complete input consumption. `src/translator.js` is the asynchronous browser interface. The Word task pane uses `src/word-host.js` for document access. Word file conversion stays in the browser. There is no application server or database.
 
 CI tests translations, document-access logic, browser, offline, publishing and Word flows and the Office manifest. Main deploys to GitHub Pages. Stable version tags publish full GitHub releases with a website archive, Word add-in installation ZIP, standalone manifest and SHA-256 checksums. Release builds repeat those checks and enforce tag/package/manifest version agreement. Source archives are available from GitHub's tag. See `.github/workflows` and [validation evidence](docs/VALIDATION.md).
 

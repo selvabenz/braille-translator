@@ -1,6 +1,8 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const raw=require('liblouis');raw.enableOnDemandTableLoading();
-const engine=require('../public/safe-engine.js')(raw),core=require('../public/core.js');
+const core=require('../public/core.js');
+let engine;
+require('node:test').before(async () => { engine = await require('../scripts/engine.cjs').loadEngine(); });
+
 test('English Grade 2 uses contractions and back-translates',()=>{
   const result=core.translate(engine,{language:'en-g2',text:'the'});
   assert.equal(result.braille,'⠮');

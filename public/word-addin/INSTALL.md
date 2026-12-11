@@ -37,7 +37,7 @@ If the Word selection changed after reading it, insertion is blocked. Select and
 - Word with WordApi 1.1 support; current Microsoft 365 Word for Windows or web is recommended. The UI requires a modern browser/WebView2. Mac installation and host behavior have not been verified in this release.
 - The manifest requests `ReadWriteDocument` so it can read your selection and insert text. The application sends no document text to a translation server and adds no analytics. Office itself uses Microsoft's services according to your Office account settings.
 - Insertion uses plain Unicode Braille and requests Segoe UI Symbol. If unavailable, select a font covering Braille Patterns. Source formatting is not reproduced in the translation.
-- Bundled legacy Liblouis 3.2.0 tables still require independent language review. This release is not certified for publishing or embossing. Native Bridge integration remains a separate open task.
+- Bundled Liblouis 3.40.0 tables still require independent language review. This release is not certified for publishing or embossing. Native Bridge integration remains a separate open task.
 
 Help and updates: https://github.com/selvabenz/braille-translator
 

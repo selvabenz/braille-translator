@@ -29,11 +29,9 @@ The browser worker and `core.js` must be served from the same deployment base wi
 For Node / an adapter proof of concept:
 
 ```js
-const engine = require('liblouis');
-engine.enableOnDemandTableLoading();
-const safeEngine = require('./public/safe-engine.js');
-const { translate } = require('./public/core.js');
-const result = translate(safeEngine(engine), { language: 'hi', text: 'नमस्ते' });
+const {loadEngine} = require('./scripts/engine.cjs');
+const {translate} = require('./public/core.js');
+const result = translate(await loadEngine(), {language:'hi',text:'abc'});
 ```
 
 An alternative engine implements `translateString(tableList, text)`, `backTranslateString(tableList, text)` and `version()`. Tables must be available at the logical `tables/` path. The supplied adapter uses explicit character counts and checks complete input consumption instead of using the legacy Easy API translation buffer. A current-engine adapter must retain those checks and improve detection of unrepresentable input.

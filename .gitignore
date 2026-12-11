@@ -10,3 +10,4 @@ release-artifacts/
 engine/generated/
 __pycache__/
 *.py[cod]
+.bridge-work/

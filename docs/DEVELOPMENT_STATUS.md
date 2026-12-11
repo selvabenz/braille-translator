@@ -1,10 +1,10 @@
-# Development status - v1.1.0
+# Development status after v1.1.0
 
 The user requested development first, with human/device validation afterward. This release packages the completed development below; issue completion still requires its remaining acceptance criteria. It does not mark every open issue complete.
 
 | Issue | Included development | Remaining work |
 | --- | --- | --- |
-| #2 Current engine | Checksummed source/toolchain build script, modular WASM loader, 16/32-bit safe adapter, artifact-integrity checks | Pin verified current source/SDK, compile, resolve changed tables, run current-engine fixtures and publish provenance. The shipped app still uses 3.2.0. |
+| #2 Current engine | Pinned Liblouis 3.40.0 / Emscripten 7.0.5 WASM bundle, full corresponding source, licenses and per-file checksums; all 20 profiles and 63 Node tests pass with the current engine; browser/Word/offline regressions pass | Fresh byte-for-byte rebuild and CI/deployment evidence must pass before closure. |
 | #3 Expert language validation | Fixture/review registry that refuses incomplete approval; all profiles pending | Independent reviewers, standards and approved fixtures, deferred by the user. |
 | #5 Native Bridge | Read-only adapter for parsed verse APIs, reference/notes/alignment retention, gate/save contracts and stale-source fingerprints; browser bundle | Bridge UI, publication-gate binding and native save writer in the separate Bridge checkout, plus its required verification. The adapter is not installed in Bridge. |
 | #6 Publishing | Six-dot wrapping/pagination, optional numeral page numbers, explicit long-word splitting, BRF display-map conversion and PEF XML exports | Language-specific layout review and physical embosser validation. |
@@ -14,6 +14,6 @@ The user requested development first, with human/device validation afterward. Th
 
 ## Verification
 
-The release checks cover 60 automated tests and developer fixtures, production build, dependency audit, Microsoft manifest validation, web/Word browser flows, structured source round trips, cancellation, BRF/PEF and offline reload with a new translation worker. Independent language approvals remain zero. See [validation evidence](VALIDATION.md).
+The release checks cover 63 automated tests and developer fixtures, production build, dependency audit, Microsoft manifest validation, web/Word browser flows, structured source round trips, cancellation, BRF/PEF and offline reload with a new translation worker. Independent language approvals remain zero. See [validation evidence](VALIDATION.md).
 
-Current-engine build tooling is preparatory: no modern engine binary is shipped, and its compilation has not been verified. No native Bridge host integration or completion of all open issues is claimed.
+Current development requires the compiled Liblouis 3.40.0 bundle. Published v1.1.0 remains immutable and used the older engine. Native Bridge work is being implemented separately against current upstream; completion of all open issues is not claimed.

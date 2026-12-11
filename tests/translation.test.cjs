@@ -1,8 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const rawEngine = require('liblouis');
-rawEngine.enableOnDemandTableLoading();
-const engine = require('../public/safe-engine.js')(rawEngine);
+let engine;
+require('node:test').before(async () => { engine = await require('../scripts/engine.cjs').loadEngine(); });
 const { languages, translate } = require('../public/core.js');
 
 test('English letters, numbers, case and paragraphs', () => {

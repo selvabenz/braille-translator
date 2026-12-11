@@ -14,12 +14,12 @@ function auditReviews(registry,root=path.resolve('validation')){
   }
   return profiles.map(profile=>({profile:profile.id,status:registry.reviews.find(review=>review.profile===profile.id)?.status==='approved'?'approved':'pending'}));
 }
-if(require.main===module){
+if(require.main===module)(async()=>{
   const statuses=auditReviews(JSON.parse(fs.readFileSync('validation/reviews.json','utf8')));
-  const raw=require('liblouis');raw.enableOnDemandTableLoading();const engine=require('../public/safe-engine.js')(raw),core=require('../public/core.js');
+  const engine=await require('./engine.cjs').loadEngine(),core=require('../public/core.js');
   for(const fixture of JSON.parse(fs.readFileSync('validation/fixtures.json','utf8')).cases){
     if(core.translate(engine,{text:fixture.text,language:fixture.profile}).braille!==fixture.expected)throw new Error('Regression fixture failed: '+fixture.profile+' '+fixture.category);
   }
   console.log(`Development fixtures pass. Independent reviews: ${statuses.filter(item=>item.status==='approved').length}/${statuses.length}.`);
-}
+})().catch(error=>{console.error(error);process.exitCode=1;});
 module.exports={auditReviews};

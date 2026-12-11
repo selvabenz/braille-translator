@@ -11,7 +11,6 @@ function collect(directory) {
 }
 collect(path.join(root,'assets'));collect(path.join(root,'icons'));
 collect(path.join(root,'bridge'));
-for(const file of ['vendor/liblouis-build/build-no-tables-utf16.js','vendor/liblouis/easy-api.js']) files.push(file);
 // New modular engine builds place their JS/WASM under this directory.
 const modern=path.join(root,'vendor/modern-engine');
 if(fs.existsSync(modern))for(const name of fs.readdirSync(modern))if(/\.(js|wasm)$/.test(name))files.push('vendor/modern-engine/'+name);
