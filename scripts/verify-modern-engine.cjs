@@ -16,4 +16,4 @@ const path=require('node:path'),fs=require('node:fs');
   for(const fixture of JSON.parse(fs.readFileSync('validation/fixtures.json','utf8')).cases)if(core.translate(engine,{text:fixture.text,language:fixture.profile}).braille!==fixture.expected)throw new Error('Current engine fixture failed: '+fixture.profile+' '+fixture.category);
   fs.writeFileSync(path.join(root,'verified.json'),JSON.stringify({version:raw.version(),charSize:raw.charSize(),profiles:core.languages.length,sourceSha256:lock.sourceSha256}));
   console.log('Modern engine verified:',raw.version());
-})().catch(error=>{console.error(error.message);process.exitCode=1;});
+})().catch(error=>{console.error(error.stack || error.message);process.exitCode=1;});

@@ -45,7 +45,7 @@ emcc liblouis/.libs/liblouis.a -O3 -o "$task_root/engine/generated/liblouis.js" 
   -s MODULARIZE=1 -s EXPORT_NAME=createLiblouis -s ENVIRONMENT=web,worker,node \
   -s ALLOW_MEMORY_GROWTH=1 -s FORCE_FILESYSTEM=1 \
   -s EXPORTED_FUNCTIONS='["_malloc","_free","_lou_version","_lou_charSize","_lou_translateString","_lou_backTranslateString","_lou_setDataPath"]' \
-  -s EXPORTED_RUNTIME_METHODS='["ccall","getValue","setValue","FS"]'
+  -s EXPORTED_RUNTIME_METHODS='["ccall","getValue","setValue","FS","HEAPU16","HEAPU32"]'
 cp -R tables "$task_root/engine/generated/"
 for task_notice in COPYING COPYING.LESSER AUTHORS README; do
   if [ -f "$task_notice" ]; then cp "$task_notice" "$task_root/engine/generated/"; fi
