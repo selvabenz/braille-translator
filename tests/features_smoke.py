@@ -15,6 +15,21 @@ with sync_playwright() as p:
     page.goto(base)
     page.wait_for_function('window.BrailleCore && !document.querySelector("#translate").disabled')
     page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=60000)
+    # Test the distributed adapter entry, not only its unbundled source helpers.
+    bridge_result=page.evaluate('''async () => {
+      const {loadBridgeBraille}=await import(new URL('bridge/adapter.js',location.href));
+      let saved;
+      const adapter=await loadBridgeBraille({
+        bridge:{chapterVerseData:async()=>({verses:{'1':{text:'abc',display:{plain:'abc'},alignment:[]}}}),chapterVerses:async()=>({verses:['1']})},
+        authorizeExport:async()=>({allowed:true}),
+        saveDocument:async document=>{saved=JSON.parse(document.content);return true;}
+      });
+      const result=await adapter.export({book:'GEN',chapters:['1'],language:'en',format:'json'});
+      return {saved:result.saved,profiles:adapter.profiles.length,reference:saved.records[0].source.reference,output:saved.output};
+    }''')
+    assert bridge_result['saved'] and bridge_result['profiles']==20
+    assert bridge_result['reference']=={'book':'GEN','chapter':'1','verse':'1'}
+    assert bridge_result['output']=='\u2801\u2803\u2809'
     # Avoid native text entry/caret layout dominating the large-job check.
     page.locator('#source').evaluate("element => { element.value = ('abc '.repeat(25)+'\\n').repeat(5000); element.dispatchEvent(new Event('input', {bubbles:true})); }")
     page.locator('#translate').click()
@@ -53,5 +68,5 @@ with sync_playwright() as p:
     page.wait_for_function('document.querySelector("#output").value.length > 0')
     assert not page.locator('#word').is_disabled()
     assert not errors,errors
-    print(json.dumps({'cancellation':'passed','reference_json_roundtrip':'passed','brf':'passed','pef_xml':'passed','back_translation':'passed','offline_reload_and_new_worker':'passed'}))
+    print(json.dumps({'bridge_bundle':'passed','cancellation':'passed','reference_json_roundtrip':'passed','brf':'passed','pef_xml':'passed','back_translation':'passed','offline_reload_and_new_worker':'passed'}))
     browser.close()

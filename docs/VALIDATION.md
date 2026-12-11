@@ -6,7 +6,7 @@
 - Developer translation fixtures pass; independently approved profiles remain 0/20.
 - Browser application: original 13 profile regressions, exact English output, Word export XML/re-import, input rejection and mobile overflow.
 - Word task pane: real browser and translator with an explicit Office.js test double, covering English insertion, Hindi/Tamil replacement, selection-change/empty-selection guards, non-Word hosts and 360px layout.
-- Additional browser checks: large-job cancellation, structured reference round trip, BRF download, PEF XML, Grade 2 back-translation and offline reload/new Urdu worker.
+- Additional browser checks: the distributed Bridge adapter entry and real-worker export through host test callbacks, large-job cancellation, structured reference round trip, BRF download, PEF XML, Grade 2 back-translation and offline reload/new Urdu worker.
 - Production build, dependency audit, Microsoft's office-addin-manifest 3.0.1 validator and version-consistent packaging.
 
 The host-double tests do not certify actual Word versions. Native evidence below was gathered for v1.0.0; it was not repeated for v1.1.0. Build tooling for a modern Liblouis engine has not been compiled or verified; the release uses the legacy 3.2.0 engine. Remaining work is tracked in [development status](DEVELOPMENT_STATUS.md).
