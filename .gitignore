@@ -6,3 +6,7 @@ public/vendor/
 !.env.example
 test-results/
 release-artifacts/
+.engine-build/
+engine/generated/
+__pycache__/
+*.py[cod]

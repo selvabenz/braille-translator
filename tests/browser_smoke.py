@@ -15,7 +15,7 @@ with sync_playwright() as p:
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(base)
-    page.wait_for_function("document.querySelector('#language').options.length === 13 && !document.querySelector('#translate').disabled")
+    page.wait_for_function("window.BrailleCore && document.querySelector('#language').options.length === BrailleCore.languages.length && !document.querySelector('#translate').disabled")
     page.locator('#source').fill('abc 123\nHello')
     page.locator('#translate').click()
     page.wait_for_function("document.querySelector('#output').value.length > 0")

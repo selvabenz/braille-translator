@@ -1,0 +1,13 @@
+{
+  "schema": "braille-translator/fixtures@1",
+  "status": "development-only",
+  "independent": false,
+  "note": "Regression fixtures do not constitute independent Braille review.",
+  "cases": [
+    {"profile":"en","text":"abc 123","expected":"⠁⠃⠉ ⠼⠁⠃⠉","category":"letters-numerals"},
+    {"profile":"en","text":"Hello","expected":"⠠⠓⠑⠇⠇⠕","category":"capitalization"},
+    {"profile":"en-g2","text":"the","expected":"⠮","category":"contraction"},
+    {"profile":"hi","text":"अ","expected":"⠁","category":"vowel"},
+    {"profile":"ta","text":"அ","expected":"⠁","category":"vowel"}
+  ]
+}

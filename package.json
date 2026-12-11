@@ -1,15 +1,15 @@
 {
   "name": "braille-translator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Local-first English and Indian-language Braille workspace",
   "license": "GPL-3.0-or-later",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "node scripts/vendor.cjs && vite build --base=./",
+    "build": "node scripts/vendor.cjs && vite build --base=./ && node scripts/offline.cjs",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node tests/translation.test.cjs && node tests/word-host.test.js",
+    "test": "node scripts/vendor.cjs && node tests/translation.test.cjs && node tests/word-host.test.js && node tests/modes.test.cjs && node tests/documents.test.cjs && node tests/translator.test.js && node tests/publication.test.cjs && node tests/offline.test.cjs && node tests/bridge.test.js && node tests/safe-engine.test.cjs && node tests/validation.test.cjs && node scripts/validation.cjs",
     "package:release": "python scripts/package_release.py",
     "validate:manifest": "npx --yes --package office-addin-manifest@3.0.1 office-addin-manifest validate public/word-addin/manifest.xml"
   },

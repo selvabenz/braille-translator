@@ -1,25 +1,26 @@
-export function createTranslator() {
-  const worker = new Worker(new URL(`${import.meta.env.BASE_URL}translator-worker.js`, location.href));
+export function createTranslator({workerFactory = () => new Worker(new URL('translator-worker.js',document.baseURI))} = {}) {
   let sequence = 0;
-  const pending = new Map();
-  worker.onmessage = ({ data }) => {
-    const job = pending.get(data.id);
-    if (!job) return;
-    clearTimeout(job.timer);
-    pending.delete(data.id);
-    data.error ? job.reject(new Error(data.error)) : job.resolve(data.result);
-  };
-  worker.onerror = () => {
-    for (const job of pending.values()) {
-      clearTimeout(job.timer);
-      job.reject(new Error('The Braille engine could not load. Reload the page and try again.'));
-    }
-    pending.clear();
-  };
-  return request => new Promise((resolve, reject) => {
+  return (request, {signal, onProgress, document: wholeDocument = false, timeoutMs = wholeDocument ? 120000 : 30000} = {}) => new Promise((resolve,reject) => {
+    if (signal?.aborted) { reject(new DOMException('Translation cancelled.','AbortError')); return; }
     const id = ++sequence;
-    const timer = setTimeout(() => { pending.delete(id); reject(new Error('Translation timed out. Reload the page and try a shorter passage.')); }, 30000);
-    pending.set(id, { resolve, reject, timer });
-    worker.postMessage({ id, request });
+    const worker = workerFactory();
+    let settled = false, timer;
+    function finish(error,result) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer); signal?.removeEventListener('abort',abort);
+      worker.terminate();
+      error ? reject(error) : resolve(result);
+    }
+    function abort() { finish(new DOMException('Translation cancelled.','AbortError')); }
+    signal?.addEventListener('abort',abort,{once:true});
+    timer = setTimeout(() => finish(new Error('Translation timed out. Try a shorter document.')),timeoutMs);
+    worker.onmessage = ({data}) => {
+      if (data.id !== id || settled) return;
+      if (data.progress) { onProgress?.(data.progress); return; }
+      data.error ? finish(new Error(data.error)) : finish(null,data.result);
+    };
+    worker.onerror = () => finish(new Error('The Braille engine could not load. Reload the page and try again.'));
+    worker.postMessage({id,request,document:wholeDocument});
   });
 }

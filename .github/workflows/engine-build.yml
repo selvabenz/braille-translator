@@ -1,0 +1,51 @@
+name: Build pinned current Liblouis
+on:
+  workflow_dispatch:
+    inputs:
+      source_lock_json:
+        description: 'Complete engine/source-lock.json with exact official source/SDK archives and SHA-256 checksums'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record exact build inputs
+        env:
+          ENGINE_LOCK_JSON: ${{ inputs.source_lock_json }}
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          lock=json.loads(os.environ['ENGINE_LOCK_JSON'])
+          Path('engine/source-lock.json').write_text(json.dumps(lock,indent=2)+'\n',encoding='utf-8')
+          PY
+      - run: npm ci
+      - run: sudo apt-get update && sudo apt-get install -y autoconf automake libtool pkg-config
+      - run: bash scripts/build-liblouis.sh
+      - run: npm test
+      - run: npm run build
+      - run: pip install playwright==1.63.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify modular engine in browser, Word task pane and offline application
+        run: |
+          python -m http.server 4173 --bind 127.0.0.1 --directory dist &
+          python tests/browser_smoke.py
+          python tests/word_addin_smoke.py
+          python tests/features_smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinned-liblouis-engine-and-site
+          path: |
+            engine/generated
+            dist
