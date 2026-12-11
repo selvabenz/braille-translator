@@ -27,6 +27,13 @@ test('rejects invalid input and unsupported characters', () => {
 test('preserves blank lines and normalizes Windows line endings', () => {
   assert.equal(translate(engine, { text: 'a\r\n\r\nb' }).braille, '⠁\n\n⠃');
 });
+
+test('unmapped script characters cannot escape as Braille or silently disappear', () => {
+  for (const [language,text] of [['hi','\u0978'],['bn','\u0980'],['ta','\u0b8d'],['ur','\u06ff']]) {
+    assert.throws(() => translate(engine,{language,text}), /cannot translate/);
+    assert.throws(() => translate(engine,{language,text:'a'+text+'b'}), /cannot translate/);
+  }
+});
 test('long capital and punctuation expansions are never silently truncated', () => {
   const text = 'Aa '.repeat(5000).trim();
   const output = translate(engine, { text }).braille;

@@ -16,18 +16,26 @@
         const inputLength = c._malloc(4), outputLength = c._malloc(4);
         try {
           if (![input,output,inputLength,outputLength].every(pointer=>Number.isInteger(pointer)&&pointer>0)) throw new Error('The translation engine could not allocate its buffers.');
-          const heap = width === 2 ? c.HEAPU16 : c.HEAPU32;
-          heap.set(characters,input / width);heap[input / width + characters.length] = 0;
-          c.setValue(inputLength, characters.length, 'i32');
-          c.setValue(outputLength, capacity, 'i32');
-          const success = c.ccall(backward ? 'lou_backTranslateString' : 'lou_translateString', 'number', ['string','number','number','number','number','number','number','number'], [tables,input,inputLength,output,outputLength,0,0,0]);
-          if (!success) throw new Error('The selected translation table could not be loaded.');
-          if (c.getValue(inputLength, 'i32') !== characters.length) throw new Error('Translation stopped before the end of the input.');
-          const count = c.getValue(outputLength, 'i32');
-          if (count < 0 || count >= capacity) throw new Error('Translation exceeded its output buffer.');
-          let result = '';
-          const outputHeap = width === 2 ? c.HEAPU16 : c.HEAPU32;
-          for (let i = 0; i < count; i++) result += String.fromCodePoint(outputHeap[output / width + i]);
+          function run(mode) {
+            const heap = width === 2 ? c.HEAPU16 : c.HEAPU32;
+            heap.set(characters,input / width);heap[input / width + characters.length] = 0;
+            c.setValue(inputLength, characters.length, 'i32');
+            c.setValue(outputLength, capacity, 'i32');
+            const success = c.ccall(backward ? 'lou_backTranslateString' : 'lou_translateString', 'number', ['string','number','number','number','number','number','number','number'], [tables,input,inputLength,output,outputLength,0,0,mode]);
+            if (!success) throw new Error('The selected translation table could not be loaded.');
+            if (c.getValue(inputLength, 'i32') !== characters.length) throw new Error('Translation stopped before the end of the input.');
+            const count = c.getValue(outputLength, 'i32');
+            if (count < 0 || count >= capacity) throw new Error('Translation exceeded its output buffer.');
+            let value = '';
+            const outputHeap = width === 2 ? c.HEAPU16 : c.HEAPU32;
+            for (let i = 0; i < count; i++) value += String.fromCodePoint(outputHeap[output / width + i]);
+            return value;
+          }
+          const result = run(0);
+          // noUndefined (128) drops unknown characters/dots. Never return that
+          // potentially incomplete result: compare it with normal translation
+          // and refuse differences, including Braille-encoded escape sequences.
+          if (run(128) !== result) throw new Error('This text contains characters or Braille cells the selected table cannot translate.');
           return result;
         } finally {
           c._free(input); c._free(output); c._free(inputLength); c._free(outputLength);
