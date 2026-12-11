@@ -2,7 +2,7 @@
 
 English and Indian-language text to Unicode Braille, with private browser processing and Microsoft Word import/export.
 
-**Status: v0.1.0-alpha.1.** This is a usable first release for evaluation. It is not certified for accessible publishing or embossing. A qualified Braille reader must review output. The browser engine is the pinned, older Liblouis 3.2.0 JavaScript build; updating it is a priority before a production release.
+**Status: v0.1.0-alpha.2.** This is a usable first release for evaluation. It is not certified for accessible publishing or embossing. A qualified Braille reader must review output. The browser engine is the pinned, older Liblouis 3.2.0 JavaScript build; updating it is a priority before a production release.
 
 - [Use the app](https://selvabenz.github.io/braille-translator/)
 - [Project board](https://github.com/users/selvabenz/projects/6)

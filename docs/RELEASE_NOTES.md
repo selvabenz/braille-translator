@@ -1,4 +1,6 @@
-# v0.1.0-alpha.1
+# v0.1.0-alpha.2
+
+Includes a startup fix: translation and import controls wait for app initialization, so clicks during slower network loading are not lost.
 
 First evaluation release: private browser translation using pinned Liblouis 3.2.0, English UEB Grade 1 and 12 Indian-language profiles, text/Word import, Unicode Braille text/Word export, GitHub Pages deployment and translation tests.
 

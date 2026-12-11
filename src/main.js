@@ -79,3 +79,5 @@ $('file').onchange = async event => {
   } catch (error) { if (revision === generation) status(error.message, true); }
   finally { importing = false; $('translate').disabled = false; event.target.value = ''; }
 };
+for (const id of ['translate', 'sample', 'file']) $(id).disabled = false;
+invalidate();
