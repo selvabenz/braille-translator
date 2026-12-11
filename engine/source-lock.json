@@ -1,0 +1,9 @@
+{
+  "version": "3.40.0",
+  "sourceUrl": "https://github.com/liblouis/liblouis/releases/download/v3.40.0/liblouis-3.40.0.tar.gz",
+  "sourceSha256": "0527738de38be935dca6e9e0031d4700a07cb4ccf6e078939f330268bd482231",
+  "emsdkVersion": "7.0.5",
+  "emsdkCommit": "5ae2b4675db7bf3f066f9b2c74f6e45837e2c0dd",
+  "emsdkUrl": "https://github.com/emscripten-core/emsdk/archive/5ae2b4675db7bf3f066f9b2c74f6e45837e2c0dd.tar.gz",
+  "emsdkSha256": "42c2dc85cde8c0ad47da168611365a880d9a8911f6d0a7b64fd9356fec1460a8"
+}
