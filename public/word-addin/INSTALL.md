@@ -4,13 +4,13 @@ This release includes a sideloadable Office task-pane add-in. It is not a Micros
 
 ## Word on Windows
 
-Install Node.js 22 or later. Extract the Word add-in ZIP into a permanent folder. In PowerShell from that folder run:
+Extract the Word add-in ZIP into a permanent folder. No Node.js installation is needed. In PowerShell from that folder run:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-WordAddin.ps1 -LaunchWord
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-WordAddin.ps1
 ```
 
-The script uses Microsoft's pinned `office-addin-dev-settings` tool to register this manifest for the current Windows user and optionally open Word. It does not change Office security policy or install a trusted certificate. Keep the extracted folder: Office references the manifest there. Your organization may disable custom add-ins; ask its Microsoft 365 administrator if sideloading is unavailable.
+The script registers only this manifest for the current Windows user, using the same Office WEF Developer registry value as Microsoft's Office-Addin-Scripts registration tool. It does not change Office security policy or install a certificate. Restart Word, then open **Home > Add-ins > More Add-ins > Developer Add-ins** (wording varies) and choose Braille Translator. Keep the extracted folder: Office references the manifest there. Your organization may disable custom add-ins; ask its Microsoft 365 administrator if sideloading is unavailable.
 
 To remove this registration:
 
@@ -42,3 +42,5 @@ If the Word selection changed after reading it, insertion is blocked. Select and
 Help and updates: https://github.com/selvabenz/braille-translator
 
 Microsoft reference: https://learn.microsoft.com/en-us/office/dev/add-ins/testing/sideload-office-add-ins-for-testing
+
+Windows registration reference: https://github.com/OfficeDev/Office-Addin-Scripts/blob/master/packages/office-addin-dev-settings/src/dev-settings-windows.ts

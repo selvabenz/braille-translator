@@ -3,6 +3,9 @@ param()
 $ErrorActionPreference = 'Stop'
 $manifest = Join-Path $PSScriptRoot 'manifest.xml'
 if (-not (Test-Path -LiteralPath $manifest)) { throw 'Keep manifest.xml beside this script.' }
-& npx.cmd --yes --package=office-addin-dev-settings@4.0.1 office-addin-dev-settings unregister $manifest
-if ($LASTEXITCODE -ne 0) { throw 'Microsoft Office add-in unregistration failed.' }
+$registrationKey = 'HKCU:\Software\Microsoft\Office\16.0\WEF\Developer'
+$addinId = 'c640db21-aec5-4bb0-b019-a96e6abf5636'
+if (Test-Path -LiteralPath $registrationKey) {
+  Remove-ItemProperty -LiteralPath $registrationKey -Name $addinId -ErrorAction SilentlyContinue
+}
 Write-Host 'Braille Translator development registration removed. Close its task pane and restart Word.'

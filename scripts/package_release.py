@@ -21,8 +21,8 @@ if manifest.findtext('o:Version',namespaces=ns) != version + '.0':
     raise SystemExit('Manifest and package versions do not match.')
 for name in ['index.html','word.html','translator-worker.js','safe-engine.js','vendor/tables.json']:
     if not (dist / name).is_file(): raise SystemExit(f'Missing release file: {name}')
-out = root / 'release-artifacts'
-out.mkdir(exist_ok=True)
+out = root / 'release-artifacts' / version
+out.mkdir(parents=True,exist_ok=True)
 site = out / f'braille-translator-{version}-site.zip'
 addon = out / f'braille-translator-{version}-word-addin.zip'
 with zipfile.ZipFile(site,'w',zipfile.ZIP_DEFLATED) as archive:
