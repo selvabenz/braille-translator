@@ -43,7 +43,7 @@ emmake make -C gnulib -j2
 emmake make -C liblouis -j2
 emcc liblouis/.libs/liblouis.a -O3 -o "$task_root/engine/generated/liblouis.js" \
   -s MODULARIZE=1 -s EXPORT_NAME=createLiblouis -s ENVIRONMENT=web,worker,node \
-  -s ALLOW_MEMORY_GROWTH=1 -s FORCE_FILESYSTEM=1 \
+  -s ALLOW_MEMORY_GROWTH=1 -s FORCE_FILESYSTEM=1 -s STACK_SIZE=5242880 -s STACK_OVERFLOW_CHECK=2 \
   -s EXPORTED_FUNCTIONS='["_malloc","_free","_lou_version","_lou_charSize","_lou_translateString","_lou_backTranslateString","_lou_setDataPath"]' \
   -s EXPORTED_RUNTIME_METHODS='["ccall","getValue","setValue","FS","HEAPU16","HEAPU32"]'
 cp -R tables "$task_root/engine/generated/"
