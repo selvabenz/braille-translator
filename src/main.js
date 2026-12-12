@@ -25,6 +25,9 @@ function invalidate(keepRecords = true) {
   $('count').textContent = `${$('source').value.length.toLocaleString()} / 1,000,000`;
   $('source-info').textContent = records ? `${records.length.toLocaleString()} structured records; reference metadata retained.` : 'Plain text. Editing an imported structured document detaches its references.';
   const backward = $('direction').value === 'backward';
+  const sourceLanguage = $('language').value === 'en-g2' ? 'en' : $('language').value;
+  $('source').lang = backward ? 'und-Brai' : sourceLanguage;
+  $('output').lang = backward ? sourceLanguage : 'und-Brai';
   $('output-label').textContent = backward ? 'Print text (back-translation)' : 'Unicode Braille';
   $('output').classList.toggle('print-output', backward);
   controls(); status('');

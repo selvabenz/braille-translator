@@ -1,6 +1,6 @@
 # Install and use the Word add-in
 
-Download **braille-translator-1.1.0-word-addin.zip** from the [v1.1.0 release](https://github.com/selvabenz/braille-translator/releases/tag/v1.1.0), then extract it. The ZIP contains the Office manifest, Windows registration/removal scripts and complete installation instructions. A standalone manifest is also included for Word on the web or administrator deployment.
+Download **braille-translator-1.2.0-word-addin.zip** from the [v1.2.0 release](https://github.com/selvabenz/braille-translator/releases/tag/v1.2.0), then extract it. The ZIP contains the Office manifest, Windows registration/removal scripts and complete installation instructions. A standalone manifest is also included for Word on the web or administrator deployment.
 
 Follow [INSTALL.md](../public/word-addin/INSTALL.md) for Windows and Word web setup, requirements, permissions and removal. This is a sideloadable Office add-in, not a Microsoft Marketplace submission. Internet is required to load its hosted assets and Microsoft's Office.js.
 

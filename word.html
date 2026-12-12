@@ -7,14 +7,14 @@
 </head>
 <body>
   <main class="taskpane">
-    <header><span class="mark" aria-hidden="true">⠃</span><div><h1>Braille Translator</h1><p>For Microsoft Word · 1.1.0</p></div></header>
+    <header><span class="mark" aria-hidden="true">⠃</span><div><h1>Braille Translator</h1><p>For Microsoft Word · 1.2.0</p></div></header>
     <p class="lead">Select text in your document, preview its Braille translation, then insert it into Word.</p>
     <button id="read" disabled>1. Read selected text</button>
     <label for="language">Source language</label><select id="language" disabled></select>
-    <label for="source">Selected source text</label><textarea id="source" readonly rows="5" placeholder="Your selected text appears here."></textarea>
+    <label for="source">Selected source text</label><textarea id="source" dir="auto" aria-describedby="count" readonly rows="5" placeholder="Your selected text appears here."></textarea>
     <span id="count" class="muted">0 / 20,000 characters</span>
     <button id="translate" class="primary" disabled>2. Translate to Braille</button>
-    <label for="output">Braille preview</label><textarea id="output" readonly rows="5" placeholder="Review the translation before inserting."></textarea>
+    <label for="output">Braille preview</label><textarea id="output" lang="und-Brai" dir="ltr" aria-describedby="metadata" readonly rows="5" placeholder="Review the translation before inserting."></textarea>
     <p id="metadata" class="muted">Translations run locally on your device.</p>
     <button id="insert" class="primary" disabled>3. Insert after source</button>
     <p class="hint">Insert keeps your selected source text and adds a Braille paragraph after it.</p>

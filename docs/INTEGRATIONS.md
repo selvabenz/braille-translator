@@ -4,7 +4,7 @@
 
 The web app imports text from `.docx` and exports a new `.docx` containing Unicode Braille paragraphs. It does not replace source files. Formatting and complex objects are not retained. Unicode Braille in Word is visual/editable text; it is not a guarantee that an embosser can print it. Font availability affects the visible dots.
 
-The v1.1.0 release includes an [Office task-pane add-in](WORD_ADDIN.md), HTTPS manifest, Home-tab command, Windows registration/removal scripts and Word web upload instructions. It reads a selected passage through WordApi 1.1, previews local translation, appends after source by default and replaces only through a separate explicit action. Insertion checks that the selected text still matches the source read into the pane.
+The v1.2.0 release includes an [Office task-pane add-in](WORD_ADDIN.md), HTTPS manifest, Home-tab command, Windows registration/removal scripts and Word web upload instructions. It reads a selected passage through WordApi 1.1, previews local translation, appends after source by default and replaces only through a separate explicit action. Insertion checks that the selected text still matches the source read into the pane.
 
 ## Bridge
 
@@ -12,7 +12,7 @@ Bridge is a local-first Bible translation QA workbench with a Svelte/Tauri front
 
 Today: copy **plain passage text** from Bridge, choose the language in this app, translate and export Word/text. Do not paste raw USFM markers: the translator treats text literally and is not a USFM parser.
 
-The [Bridge adapter](../integrations/bridge/README.md) ships as `bridge/adapter.js` and preserves source/reference metadata with host gate and save callbacks. Bridge UI and native save bindings are still pending. For a native integration, reuse the wrapper inside a frontend worker, or provide a local native Liblouis adapter implementing the engine contract below. Extract verse text through Bridge's existing parser. Keep reference metadata outside translated text. Do not translate USFM syntax, write Braille back into translation source, or discard footnotes/alignment metadata without an explicit export policy. Native integration is a tracked follow-up, not installed by this project.
+The [Bridge adapter](../integrations/bridge/README.md) ships as `bridge/adapter.js` and preserves source/reference metadata with host gate/save callbacks. Native desktop development is available in [draft PR #803](https://github.com/selvabenz/bridge-personal/pull/803): offline worker, export panel, native atomic writer, existing publication gate, source-change rejection and preserved exact references/notes/alignment. It passed full frontend/Python regressions and real source/frozen worker exports. Actual installed desktop acceptance and upstream maintainer agreement/adoption remain pending. It is not installed by this translator release. No Scripture writer, parser or schema change is added.
 
 ## Translation contract
 

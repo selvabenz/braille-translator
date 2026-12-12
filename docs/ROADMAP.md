@@ -1,8 +1,12 @@
 # Delivery plan
 
+## v1.2.0 development
+
+Ships the verified Liblouis 3.40.0 engine, strict unsupported-character handling, independent-review handoff, accessibility checks and real offline-upgrade tests. Native Bridge development is preserved in draft PR #803, pending desktop acceptance and upstream adoption.
+
 ## v1.1.0 development release
 
-Adds 20 selectable profiles, experimental back-translation, cancellable document jobs, reference-preserving JSON, BRF/PEF layout and exports, offline web caching and a Bridge export adapter bundle. The Word installation package is versioned with the app. See [development status](DEVELOPMENT_STATUS.md) for remaining acceptance criteria: current engine compilation, native Bridge binding and independent human/device validation remain open.
+Adds 20 selectable profiles, experimental back-translation, cancellable document jobs, reference-preserving JSON, BRF/PEF layout and exports, offline web caching and a Bridge export adapter bundle. The Word installation package is versioned with the app. See [development status](DEVELOPMENT_STATUS.md) for remaining acceptance criteria: independent human/device validation remains open; engine and native Bridge development advanced in v1.2.0.
 
 ## v1.0.0 software release
 
@@ -12,7 +16,7 @@ The add-in provides selected-text reading, preview, source-preserving insertion 
 
 ## Current engine and validated languages
 
-Rebuild a current stable Liblouis for the browser with a pinned toolchain, source and redistributable licenses. Recruit qualified Braille readers, agree applicable UEB/Bharati rules and add independent fixtures for consonants, vowels, conjuncts, virama, numerals, punctuation and mixed scripts. Mark a profile validated only with reviewer sign-off. Extend coverage when reviewed tables exist. These remain open issues after the software release.
+The pinned Liblouis 3.40.0 browser engine is compiled and independently rebuilt byte for byte, with source and licenses included. Recruit qualified Braille readers, agree applicable UEB/Bharati rules and add independent fixtures for consonants, vowels, conjuncts, virama, numerals, punctuation and mixed scripts. Mark a profile validated only with reviewer sign-off. Extend coverage when reviewed tables exist. These remain open issues after the software release.
 
 ## Broader Word compatibility
 

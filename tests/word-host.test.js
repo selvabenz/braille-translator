@@ -45,3 +45,23 @@ test('missing translation never writes to Word', async () => {
   await assert.rejects(f.host.write({ source: 'Hello', braille: '' }), /Read and translate/);
   assert.equal(f.writes.length, 0);
 });
+
+test('multiline Indic append preserves source and converts output to Word paragraphs', async () => {
+  const source='\u0ba4\u0bae\u0bbf\u0bb4\u0bcd\r\u0939\u093f\u0928\u094d\u0926\u0940';
+  const f=fixture(source);
+  await f.host.write({source,braille:'\u2801\n\n\u2803'});
+  assert.equal(f.writes[0].text,'\r\u2801\r\r\u2803');
+  assert.equal(f.writes[0].location,'End');
+  assert.equal(f.selection.text,source);
+});
+
+test('multiline replacement remains explicit and refuses a stale Indic selection', async () => {
+  const source='\u0939\u093f\u0928\u094d\u0926\u0940\r\u0ba4\u0bae\u0bbf\u0bb4\u0bcd';
+  const f=fixture(source);
+  await f.host.write({source,braille:'\u2801\n\u2803',replace:true});
+  assert.equal(f.writes[0].text,'\u2801\r\u2803');
+  assert.equal(f.writes[0].location,'Replace');
+  f.selection.text+=' changed';
+  await assert.rejects(f.host.write({source,braille:'\u2801',replace:true}),/selection changed/);
+  assert.equal(f.writes.length,1);
+});

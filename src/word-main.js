@@ -23,6 +23,8 @@ function clearResult() {
   $('output').value = '';
   $('metadata').textContent = 'Translations run locally on your device.';
   $('replace-consent').checked = false;
+  $('source').lang = $('language').value === 'en-g2' ? 'en' : $('language').value;
+  $('output').lang = 'und-Brai';
   controls();
 }
 async function action(work) {
@@ -69,6 +71,7 @@ $('replace').onclick = () => write(true);
 try {
   await import(/* @vite-ignore */ new URL('core.js', document.baseURI).href);
   for (const language of window.BrailleCore.languages) $('language').add(new Option(language.name, language.id));
+  $('source').lang = 'en'; $('output').lang = 'und-Brai';
   await host.ready();
   connected = true;
   controls();

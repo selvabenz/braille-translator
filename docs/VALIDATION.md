@@ -1,26 +1,30 @@
-# Release validation - v1.1.0
+# Release validation — v1.2.0
 
 ## Automated checks
 
-- 60 Node tests: 20 profile samples, English fixtures, Word-host adapter guards, reverse modes, document/source preservation, cancellation, buffer completeness, BRF/PEF layout, cache lifecycle, Bridge gate/source protections and review-registry safeguards.
-- Developer translation fixtures pass; independently approved profiles remain 0/20.
-- Browser application: original 13 profile regressions, exact English output, Word export XML/re-import, input rejection and mobile overflow.
-- Word task pane: real browser and translator with an explicit Office.js test double, covering English insertion, Hindi/Tamil replacement, selection-change/empty-selection guards, non-Word hosts and 360px layout.
-- Additional browser checks: the distributed Bridge adapter entry and real-worker export through host test callbacks, large-job cancellation, structured reference round trip, BRF download, PEF XML, Grade 2 back-translation and offline reload/new Urdu worker.
-- Production build, dependency audit, Microsoft's office-addin-manifest 3.0.1 validator and version-consistent packaging.
+- 68 Node tests: engine integrity, 20 profile samples, English fixtures, undefined-character rejection, Word guards/multiline Indic, reverse modes, source preservation, cancellation, buffer completeness, BRF/PEF layout, caches, Bridge contracts and review safeguards.
+- Liblouis 3.40.0 / Emscripten 7.0.5 exact-source rebuild: [successful run](https://github.com/selvabenz/braille-translator/actions/runs/48813141517). Engine JS/WASM, selected tables and source archive matched committed bytes.
+- Browser application: profile regressions, exact English output, Word XML/re-import, rejection and mobile overflow.
+- Word pane: real browser/translator with an explicit Office.js double; English insertion, Hindi/Tamil replacement, changed/empty selection guards, non-Word hosts and narrow layout.
+- Feature browser suite: distributed Bridge adapter and worker, gate/save callbacks, cancellation, references, BRF download, PEF XML, Grade 2 reverse and offline reload/new worker.
+- Accessibility: axe WCAG rules on web/Word panes; keyboard translation and tab reachability including import and publishing. Incomplete axe results require human inspection. This is not a screen-reader audit.
+- Offline upgrade: waiting service worker, preserved active-tab input, activation after old tabs close, offline browser restart, fresh Tamil translation, old-cache removal and no persisted source input.
+- Build, dependency audit, Microsoft's office-addin-manifest 3.0.1 validator and version-consistent archives. Packaging refuses altered or non-pinned engine bundles.
 
-The host-double tests do not certify actual Word versions. Native evidence below was gathered for v1.0.0; it was not repeated for v1.1.0. Build tooling for a modern Liblouis engine has not been compiled or verified; the release uses the legacy 3.2.0 engine. Remaining work is tracked in [development status](DEVELOPMENT_STATUS.md).
+Developer fixtures pass; independent approvals remain 0/20. These checks establish software behavior, not language, tactile publishing or native host certification. See [development status](DEVELOPMENT_STATUS.md).
 
-## Actual Word desktop check
+## Native Word evidence
 
-For v1.0.0, on Windows with Microsoft Word 16.0.20625.20174, the dependency-free installer successfully registered the production manifest. Braille Translator appeared under Developer Add-ins and added its Translate to Braille Home-ribbon command. In a fresh local Word document, the selected text `Hello world` was read through Office.js, translated in the task pane, and inserted into Word as Braille after the source. The source remained visible and unchanged; the insert control disabled after the write. This was observed in the actual Word application, separately from the automated host double.
+Historical v1.0.0: Windows Word 16.0.20625.20174 loaded the registered production manifest and Home-ribbon command. In a fresh document, `Hello world` was read through Office.js, translated and inserted as Braille after unchanged source. Insert disabled afterward. This was observed in actual Word; it has not been repeated as v1.2.0 native certification.
 
-Word on the web, Mac/iPad and real-host Hindi/Tamil replacement have not been manually verified. Hindi/Tamil task-pane replacement and changed-selection guards are covered by the browser host-double tests. Those remaining host-matrix checks must not be reported as completed native verification.
+Word web/Mac/iPad and real-host Indic replacement, multiline and screen-reader flows remain unverified. Follow [HOST_ACCEPTANCE.md](HOST_ACCEPTANCE.md) when validation resumes.
+
+## Native Bridge development
+
+[Draft PR #803](https://github.com/selvabenz/bridge-personal/pull/803), based on upstream 133e49c6, passed 2,001 frontend tests, 6,344 Python tests (three expected failures), standalone Svelte diagnostics (zero errors/warnings), build, source/frozen real-worker exports in five formats with unchanged Scripture hashes and general frozen-sidecar smoke. Its docs distinguish source, frozen and desktop evidence. Installed desktop UI/save-dialog acceptance and upstream adoption remain pending.
 
 ## Reproduce
 
-Use Node.js 22 and Python 3.12. Run npm ci, npm test, npm run build, npm run validate:manifest and npm run package:release.
+Use Node.js 22 and Python 3.12. Run `npm ci`, `npm test`, `npm run build`, `npm run validate:manifest` and `npm run package:release`. `npm run review:prepare` generates blank reviewer forms.
 
-Install playwright==1.63.0 for browser checks. Linux: python -m playwright install --with-deps chromium. Windows tests use installed Edge. Serve dist on port 4173, then run python tests/browser_smoke.py and python tests/word_addin_smoke.py and python tests/features_smoke.py. Each accepts a base URL for deployed checks.
-
-These checks establish software behavior, not independent language certification, screen-reader compatibility, complex document formatting or embosser compatibility. Native Bridge integration and Mac/iPad host verification remain open.
+Install `playwright==1.63.0`. Linux: `python -m playwright install --with-deps chromium`; Windows uses installed Edge. Serve `dist` on port 4173 and run `python tests/browser_smoke.py`, `python tests/word_addin_smoke.py`, `python tests/features_smoke.py`, `python tests/accessibility_smoke.py` and `python tests/offline_upgrade_smoke.py`. The first four accept a base URL; the upgrade test serves disposable builds itself. CI and release workflows repeat these checks.

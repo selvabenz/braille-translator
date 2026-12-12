@@ -4,7 +4,7 @@ See [development status](docs/DEVELOPMENT_STATUS.md) for completed development a
 
 English and Indian-language text to Unicode Braille, with private browser processing and Microsoft Word import/export.
 
-**Full software release: v1.1.0**, including a sideloadable Microsoft Word add-in. It is not certified for accessible publishing or embossing. A qualified Braille reader must review output. Current development uses a pinned Liblouis 3.40.0 WASM build with checked source/toolchain provenance; independent language validation remains pending. Published v1.1.0 used the older engine.
+**Full software release: v1.2.0**, including a sideloadable Microsoft Word add-in. It is not certified for accessible publishing or embossing. A qualified Braille reader must review output. This release uses a pinned Liblouis 3.40.0 WASM build with checked source/toolchain provenance; independent language validation remains pending.
 
 - [Use the app](https://selvabenz.github.io/braille-translator/)
 - [Project board](https://github.com/users/selvabenz/projects/6)

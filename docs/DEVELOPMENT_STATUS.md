@@ -1,19 +1,19 @@
-# Development status after v1.1.0
+# Development status for v1.2.0
 
-The user requested development first, with human/device validation afterward. This release packages the completed development below; issue completion still requires its remaining acceptance criteria. It does not mark every open issue complete.
+Development comes first; human/device validation follows, as requested. Issues stay open where acceptance needs external evidence.
 
-| Issue | Included development | Remaining work |
+| Issue | Included development | Remaining acceptance |
 | --- | --- | --- |
-| #2 Current engine | Pinned Liblouis 3.40.0 / Emscripten 7.0.5 WASM bundle, full corresponding source, licenses and per-file checksums; all 20 profiles and 63 Node tests pass with the current engine; browser/Word/offline regressions pass | Fresh byte-for-byte rebuild and CI/deployment evidence must pass before closure. |
-| #3 Expert language validation | Fixture/review registry that refuses incomplete approval; all profiles pending | Independent reviewers, standards and approved fixtures, deferred by the user. |
-| #5 Native Bridge | Read-only adapter for parsed verse APIs, reference/notes/alignment retention, gate/save contracts and stale-source fingerprints; browser bundle | Bridge UI, publication-gate binding and native save writer in the separate Bridge checkout, plus its required verification. The adapter is not installed in Bridge. |
-| #6 Publishing | Six-dot wrapping/pagination, optional numeral page numbers, explicit long-word splitting, BRF display-map conversion and PEF XML exports | Language-specific layout review and physical embosser validation. |
-| #7 Languages/modes | 20 profiles: English Grades 1/2 and 18 Indian-language profiles; experimental back-translation | Current-engine compatibility and independent fixtures. Bodo, Dogri, Maithili and Santali are not enabled; unsupported script variants are not conflated. |
-| #8 Offline/documents/accessibility | PWA manifest; atomic versioned caches; million-character jobs, progress/cancellation and structured references; keyboard/contrast improvements | Manual installation/upgrade UX and real screen-reader audit. Word Office.js needs Microsoft connectivity. |
-| #9 Word host matrix | Host-independent adapter and browser tests, including Hindi/Tamil replacement guards | Word web/Mac/iPad, real-host Indic replacement/multiline and screen-reader validation, deferred. |
+| #2 Current engine — closed | Pinned Liblouis 3.40.0 / Emscripten 7.0.5 WASM, corresponding source, licenses, checksums; fresh byte-for-byte rebuild and CI/deployment passed | None for the engine upgrade scope. |
+| #3 Expert validation | Engine-bound review registry, required category coverage and blank review kit | Qualified reviewers, standards and independent fixtures; deferred. |
+| #5 Native Bridge | [Draft PR #803](https://github.com/selvabenz/bridge-personal/pull/803), desktop UI, atomic writer, existing publication gate, offline runtime, preserved references/notes/alignment; source/frozen regression evidence | Actual desktop acceptance and Bridge maintainer agreement/adoption. No upstream release is claimed. |
+| #6 Publishing | Six-dot wrapping/pagination, optional page numbers, explicit long-word handling, BRF display-map conversion and PEF XML | Language-specific layout review and physical embosser validation. |
+| #7 Languages/modes | 20 profiles on the pinned engine; undefined-character guard; experimental back-translation; review forms | Independent language/Grade 2/reverse fixtures. Bodo, Dogri, Maithili and Santali remain disabled. |
+| #8 Offline/documents/accessibility | Million-character jobs, cancellation, structured references; tested upgrade/restart/offline worker; axe and keyboard checks | Manual installation UX, screen-reader and forced-colors/reflow audits. Office.js requires Microsoft connectivity. |
+| #9 Word matrix | English/Indic host doubles, multiline insert/replace and stale-selection tests; host acceptance checklist | Word web/Mac/iPad, real-host Indic/multiline and screen-reader validation; deferred. |
 
 ## Verification
 
-The release checks cover 63 automated tests and developer fixtures, production build, dependency audit, Microsoft manifest validation, web/Word browser flows, structured source round trips, cancellation, BRF/PEF and offline reload with a new translation worker. Independent language approvals remain zero. See [validation evidence](VALIDATION.md).
+68 Node tests and developer fixtures, five browser suites, build, audit, Microsoft manifest validation and version-consistent packages. Independent approvals remain 0/20. See [validation](VALIDATION.md), [review handoff](INDEPENDENT_REVIEW.md), [accessibility](ACCESSIBILITY.md) and [host acceptance](HOST_ACCEPTANCE.md).
 
-Current development requires the compiled Liblouis 3.40.0 bundle. Published v1.1.0 remains immutable and used the older engine. Native Bridge work is being implemented separately against current upstream; completion of all open issues is not claimed.
+Bridge proposal: 2,001 frontend tests, 6,344 Python tests with three expected failures, standalone Svelte diagnostics with zero errors/warnings, production build, source/frozen real-worker exports in five formats and general final frozen-sidecar smoke. Actual desktop and human/device checks remain pending. Historical v1.1.0 is immutable and used the older engine.
